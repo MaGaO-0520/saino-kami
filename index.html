@@ -34,9 +34,11 @@ button,input{font-family:inherit}
 .stage{--q:1cqw;position:relative;container-type:inline-size;width:min(100%,560px);margin-inline:auto;aspect-ratio:25/28;background:var(--paper);overflow:hidden;isolation:isolate;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .stage *{box-sizing:border-box}
 .noise{position:absolute;inset:0;width:100%;height:100%;opacity:0;image-rendering:pixelated;z-index:0;transition:opacity .15s}
-.fig{position:absolute;left:calc(39.5*var(--q));top:calc(46*var(--q));width:calc(21*var(--q));height:calc(22*var(--q));z-index:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fig{position:absolute;left:calc(41.5*var(--q));top:calc(45.6*var(--q));width:calc(17*var(--q));height:calc(17.81*var(--q));z-index:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fig img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none;opacity:0;transition:opacity .12s}
 .stage[data-god="0"] .fig .g0,.stage[data-god="1"] .fig .g1,.stage[data-god="2"] .fig .g2{opacity:1}
+/* クリア演出: 閉じた目の上に、目を開けた絵をゆっくり重ねる */
+.stage.eye .fig .g1{opacity:1;transition:opacity 1.3s ease}
 .title{position:absolute;left:calc(6*var(--q));top:calc(4.5*var(--q));margin:0;font:900 calc(6.1*var(--q))/1.2 var(--display);letter-spacing:.2em;white-space:nowrap;z-index:3;color:var(--ink)}
 .tw{display:inline-block;cursor:pointer;padding:calc(1.6*var(--q)) calc(.4*var(--q));margin:calc(-1.6*var(--q)) calc(-.4*var(--q));-webkit-tap-highlight-color:transparent}
 
@@ -64,6 +66,8 @@ button,input{font-family:inherit}
   repeating-conic-gradient(from -1.2deg,var(--paper) 0 2.4deg,transparent 2.4deg 60deg),
   var(--grad);
   box-shadow:0 0 calc(1*var(--q)) calc(.1*var(--q)) rgba(var(--glow),.5)}
+@keyframes allglow{0%,100%{box-shadow:0 0 calc(1.6*var(--q)) calc(.3*var(--q)) rgba(var(--glow),.6)}50%{box-shadow:0 0 calc(4*var(--q)) calc(1.6*var(--q)) rgba(var(--glow),1)}}
+.die.finale .pip{animation:allglow 1.5s ease-in-out}
 @keyframes flash{0%{background:var(--pip);box-shadow:0 0 calc(2.4*var(--q)) calc(.9*var(--q)) rgba(var(--glow),.95)}}
 .pip.flash{animation:flash .38s ease-out}
 
@@ -151,6 +155,10 @@ button,input{font-family:inherit}
 .fin{margin:auto;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(8*var(--q)) calc(6*var(--q))}
 .full.over{background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 calc(.3*var(--q)),transparent calc(.3*var(--q)) calc(.9*var(--q))),#0a0a0a;color:#fff}
 .full.clear{background:var(--paper);color:var(--ink)}
+/* 余韻: 舞台が見えたまま、ゆっくり白に染まる。終わるまで中身は出さない */
+.full.clear.fading{background:transparent;animation:whiten 3.6s ease-in-out both}
+.full.clear.fading .fin{display:none}
+@keyframes whiten{from{background-color:rgba(255,255,255,0)}to{background-color:#fff}}
 .ov-title{margin:0;font:900 calc(14*var(--q))/1.15 var(--display);letter-spacing:.14em}
 .full.over .ov-title{font-size:calc(14*var(--q));letter-spacing:.05em;white-space:nowrap;text-shadow:calc(-.5*var(--q)) 0 #00e5ff,calc(.5*var(--q)) 0 #ff1a1a,calc(1*var(--q)) 0 #ffe600}
 .ov-sub{margin:0 0 calc(4*var(--q));font:700 calc(3.8*var(--q))/1.5 var(--display);letter-spacing:.14em;color:#ff7373}
@@ -171,11 +179,11 @@ button,input{font-family:inherit}
 .credits dt{font:500 calc(2.9*var(--q))/1.3 var(--ui);letter-spacing:.24em;color:var(--ink-soft)}
 .credits dd{margin:0;font:900 calc(4.2*var(--q))/1.3 var(--display);letter-spacing:.1em;overflow-wrap:anywhere}
 .credits dd.sm{font-size:calc(3*var(--q));font-weight:700;letter-spacing:.06em}
-.thanks{margin:calc(8*var(--q)) 0 0;width:100%;max-width:calc(86*var(--q))}
-.thanks h3{margin:0;font:700 calc(3.4*var(--q))/1.3 var(--display);letter-spacing:.3em;color:var(--ink-soft)}
-.thanks h3 small{display:block;margin-top:calc(.6*var(--q));font:500 calc(2.6*var(--q))/1.3 var(--ui);letter-spacing:.2em}
-.thanks ul{list-style:none;margin:calc(3*var(--q)) 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:calc(1.6*var(--q)) calc(5*var(--q))}
-.thanks li{font:900 calc(4.2*var(--q))/1.3 var(--display);letter-spacing:.12em;white-space:nowrap}
+.thanks{margin:calc(6*var(--q)) 0 0;width:100%;max-width:calc(86*var(--q))}
+.thanks h3{margin:0;font:700 calc(2.8*var(--q))/1.3 var(--display);letter-spacing:.3em;color:var(--ink-soft)}
+.thanks h3 small{display:block;margin-top:calc(.6*var(--q));font:500 calc(2.2*var(--q))/1.3 var(--ui);letter-spacing:.2em}
+.thanks ul{list-style:none;margin:calc(2.4*var(--q)) 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:calc(1.2*var(--q)) calc(4*var(--q))}
+.thanks li{font:700 calc(3*var(--q))/1.3 var(--display);letter-spacing:.1em;white-space:nowrap}
 .andyou{margin:calc(7*var(--q)) 0 0;font:900 calc(8.4*var(--q))/1.2 var(--display);letter-spacing:.12em}
 .ov-end{margin:calc(6*var(--q)) 0 0;font:700 calc(3.2*var(--q))/1 var(--display);letter-spacing:.3em;color:var(--ink-soft)}
 .ov-back{margin-top:calc(7*var(--q));padding:calc(1.8*var(--q)) calc(5*var(--q));border:calc(.4*var(--q)) solid var(--ink);background:var(--paper);color:var(--ink);font:700 calc(3.4*var(--q))/1 var(--display);letter-spacing:.2em;cursor:pointer;border-radius:0}
@@ -260,7 +268,7 @@ const other=k=>k==='p1'?'p2':'p1';
 /* 条件のサイコロは5の目で固定。四隅が条件1〜4、中央が条件5 */
 const PIP_CELLS=[0,2,6,8,4];
 const FOUND_SET=[16,25,34,43,52,61];
-const SAN0=50,CAP=50,CR0=5,FR0=5,GOAL_S=31,GOAL_G=31,STREAK_N=3;
+const SAN0=80,CAP=50,CR0=5,FR0=5,GOAL_S=31,GOAL_G=31,GOAL_L=31,GOAL_R=56;
 const CREDITS=[['構想・制作','MaGaO'],['イラスト','MaGaO'],['プログラム・制作補助','Claude'],['効果音','音人 (on-jin.com)',1],['フォント','Zen Old Mincho / Zen Kaku Gothic New',1]];
 const THANKS=['かかかきい','九尾狐雨','呼春','榊彩弥','桜飴','しじみ','ししゃも昆布','ろじっく'];
 const reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -406,8 +414,8 @@ function initState(prev){
     fr:{p1:FR0,p2:FR0},
     tapS:0,tapG:0,
     pend:{p1:0,p2:0},last:{p1:0,p2:0},rollN:{p1:0,p2:0},
-    pips:[false,false,false,false],
-    found:[],streak:0,
+    pips:[false,false,false,false,false],
+    found:[],
     god:0,
     sanDue:{p1:false,p2:false},
     sanLast:{p1:{v:0,n:prev?prev.sanLast.p1.n:0},p2:{v:0,n:prev?prev.sanLast.p2.n:0}},
@@ -419,7 +427,7 @@ function initState(prev){
     started:prev?prev.started:false
   };
 }
-const isLit=(s,i)=>i===2?s.found.length>=6:(i===4?s.streak>=STREAK_N:!!s.pips[i]);
+const isLit=(s,i)=>i===2?s.found.length>=6:!!s.pips[i];
 const allLit=s=>[0,1,2,3,4].every(i=>isLit(s,i));
 function dueBoth(S){ROLES.forEach(k=>{S.sanDue[k]=true;S.sanLast[k].v=0;S.sanVis[k]=false;});}
 function startWrath(S){S.god=2;dueBoth(S);}
@@ -429,7 +437,7 @@ function resolveRound(S,v1,v2){
   if(v1<=5&&v2<=5)S.pips[1]=true;                                   /* 条件2 */
   [v1,v2].forEach(v=>{if(FOUND_SET.indexOf(v)>=0&&S.found.indexOf(v)<0)S.found.push(v);});  /* 条件3 */
   if(String(v1).split('').reverse().join('')===String(v2))S.pips[3]=true;  /* 条件4 */
-  S.streak=(c1&&c2)?S.streak+1:0;                                  /* 条件5 */
+  if(v1===GOAL_L&&v2===GOAL_R)S.pips[4]=true;                                  /* 条件5 */
   if(c1)S.crit.p1=Math.min(CAP,S.crit.p1+1);
   if(c2)S.crit.p2=Math.min(CAP,S.crit.p2+1);
   const f1=v1>=101-S.fr.p1,f2=v2>=101-S.fr.p2;
@@ -642,12 +650,12 @@ function createStage(role,full,handlers){
     sdies[k]=el.querySelector('.sdie[data-r="'+k+'"]');
   });
   gauges.p1=el.querySelector('.gauge.l');gauges.p2=el.querySelector('.gauge.r');
-  const fig=el.querySelector('.fig'),tw=el.querySelector('.tw');
+  const fig=el.querySelector('.fig'),tw=el.querySelector('.tw'),dieEl=el.querySelector('.die');
   const pipEls=Array.prototype.slice.call(el.querySelectorAll('.pip'));
   const spin={},dkey={},sspin={},skey={};
   const rTime=ovClear.querySelector('[data-o="rtime"]'),rRolls=ovClear.querySelector('[data-o="rrolls"]');
   const ovSub=ovOver.querySelector('[data-o="oversub"]'),ovNote=ovOver.querySelector('[data-o="contnote"]');
-  let lastGod=null,lastNoise=null,noiseTimer=null,tvTimer=null,entTimer=null,lastTapS=0,lastTapG=0,t0=Date.now();
+  let lastGod=null,lastNoise=null,noiseTimer=null,tvTimer=null,entTimer=null,lastTapS=0,lastTapG=0,t0=Date.now(),clearPhase=0,calm=false,clearTimers=[];
   const anim=()=>G.live&&!reduced;
 
   tw.addEventListener('click',()=>handlers.tapS());
@@ -742,11 +750,11 @@ function createStage(role,full,handlers){
   }
   function updateSdie(k){
     const s=G.state;
-    const on=s.god===2||s.sanDue[k]||s.sanVis[k];
+    const on=!(s.cleared&&calm)&&(s.god===2||s.sanDue[k]||s.sanVis[k]);
     sdies[k].hidden=!on;
     if(!on){skey[k]=undefined;return;}
     const rec=s.sanLast[k],val=rec.v;
-    sdies[k].classList.toggle('tap',k===role&&s.sanDue[k]);
+    sdies[k].classList.toggle('tap',k===role&&s.sanDue[k]&&!s.cleared);
     sdies[k].setAttribute('aria-label',val?'SANチェックの出目 '+val:'SANチェックのサイコロ');
     if(sspin[k])return;
     const key='v'+val+'_'+rec.n;
@@ -758,11 +766,34 @@ function createStage(role,full,handlers){
   }
   function retrigger(node,cls){node.classList.remove(cls);void node.offsetWidth;node.classList.add(cls);}
 
+  /* クリアの余韻: 条件の目が全灯 → 脈動 → 神が静まる → 目が開く → ゆっくり白くなる → クリア画面
+     0=まだ / 1=全灯〜目が開く / 2=白くなっていく / 3=クリア画面。
+     読み込み直しや再接続で最初から履歴をたどったときは、演出なしでクリア画面を出す。 */
+  function startFinale(){
+    clearPhase=1;
+    const T=(f,ms)=>clearTimers.push(setTimeout(f,ms));
+    T(()=>dieEl.classList.add('finale'),1600);
+    T(()=>{calm=true;update();},3000);
+    T(()=>el.classList.add('eye'),4000);
+    T(()=>{clearPhase=2;ovClear.classList.add('fading');update();},6600);
+    T(()=>{ovClear.classList.remove('fading');clearPhase=3;update();},10300);
+  }
+  function resetFinale(){
+    clearTimers.forEach(clearTimeout);clearTimers=[];
+    clearPhase=0;calm=false;
+    el.classList.remove('eye');dieEl.classList.remove('finale');ovClear.classList.remove('fading');
+  }
   function update(){
     const s=G.state;
-    el.dataset.god=String(s.god);
-    el.classList.toggle('sanlock',!!(s.sanDue.p1||s.sanDue.p2));
-    const wrath=s.god===2;
+    const over=s.over,cleared=!over&&s.cleared;
+    if(cleared&&clearPhase===0){
+      if(anim())startFinale();
+      else{calm=true;clearPhase=3;}
+    }else if(!cleared&&clearPhase)resetFinale();
+    const settled=cleared&&calm;
+    el.dataset.god=String(settled?0:s.god);
+    el.classList.toggle('sanlock',!!(s.sanDue.p1||s.sanDue.p2)&&!s.cleared);
+    const wrath=s.god===2&&!settled;
     if(lastGod!==wrath){
       clearTimeout(entTimer);
       if(wrath&&lastGod!==null&&anim()){
@@ -773,8 +804,7 @@ function createStage(role,full,handlers){
       lastGod=wrath;
     }
     el.classList.toggle('god',wrath);
-    const over=s.over,cleared=!over&&s.cleared;
-    ovOver.hidden=!over;ovClear.hidden=!cleared;
+    ovOver.hidden=!over;ovClear.hidden=!(cleared&&clearPhase>=2);
     if(cleared){
       const ms=s.stats.start?Math.max(0,(s.stats.end||Date.now())-s.stats.start):0,sec=Math.floor(ms/1000);
       const two=n=>(n<10?'0':'')+n;
@@ -785,7 +815,7 @@ function createStage(role,full,handlers){
       ovSub.textContent=ROLES.filter(k=>s.san[k]<=0).map(k=>s.names[k]).join('、')+' のSAN値が尽きました';
       ovNote.textContent=G.contPending?'送りました。もうすぐ最初から始まります。':'';
     }else G.contPending=false;
-    const noiseOn=wrath&&!over&&!cleared;
+    const noiseOn=wrath&&!over&&clearPhase<2;
     if(lastNoise!==noiseOn){lastNoise=noiseOn;setNoise(noiseOn);}
     ROLES.forEach(k=>{
       tags[k].textContent=s.names[k];
@@ -828,7 +858,7 @@ function createStage(role,full,handlers){
     }
   }
   update();
-  return {el:el,update:update,destroy:()=>{clearTimeout(entTimer);setNoise(false);}};
+  return {el:el,update:update,destroy:()=>{clearTimeout(entTimer);clearTimers.forEach(clearTimeout);setNoise(false);}};
 }
 
 /* ---------- 画面の土台 ---------- */
