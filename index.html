@@ -268,7 +268,7 @@ const other=k=>k==='p1'?'p2':'p1';
 /* 条件のサイコロは5の目で固定。四隅が条件1〜4、中央が条件5 */
 const PIP_CELLS=[0,2,6,8,4];
 const FOUND_SET=[16,25,34,43,52,61];
-/* CAP_C=緑（クリティカル値）の上限 / CAP_F=赤（ファンブル値）の上限。
+/* CAP_C=緑（クリティカル値）の上限 / CAP_F=赤（ファンブル値）の上限。緑は「サイコロ」の文字、赤は賽の神に触れたときだけ増える。
    条件5: 左ゲージ(緑)=GATE_L かつ 右ゲージ(緑)=GATE_R のときだけ、出目が 左GOAL_L・右GOAL_R に固定される */
 const SAN0=80,CAP_C=95,CAP_F=50,CR0=5,FR0=5,GOAL_S=31,GOAL_G=31,GOAL_L=31,GOAL_R=56,GATE_L=56,GATE_R=31;
 const CREDITS=[['構想・制作','MaGaO'],['イラスト','MaGaO'],['プログラム・制作補助','Claude'],['効果音','音人 (on-jin.com)',1],['フォント','Zen Old Mincho / Zen Kaku Gothic New',1]];
@@ -435,13 +435,10 @@ function dueBoth(S){ROLES.forEach(k=>{S.sanDue[k]=true;S.sanLast[k].v=0;S.sanVis
 function startWrath(S){S.god=2;dueBoth(S);}
 function resolveRound(S,v1,v2){
   S.rollsTotal+=2;
-  const c1=v1<=S.crit.p1,c2=v2<=S.crit.p2;
   if(v1<=5&&v2<=5)S.pips[1]=true;                                   /* 条件2 */
   [v1,v2].forEach(v=>{if(FOUND_SET.indexOf(v)>=0&&S.found.indexOf(v)<0)S.found.push(v);});  /* 条件3 */
   if(String(v1).split('').reverse().join('')===String(v2))S.pips[3]=true;  /* 条件4 */
   if(v1===GOAL_L&&v2===GOAL_R)S.pips[4]=true;                                  /* 条件5 */
-  if(c1)S.crit.p1=Math.min(CAP_C,S.crit.p1+1);
-  if(c2)S.crit.p2=Math.min(CAP_C,S.crit.p2+1);
   const f1=v1>=101-S.fr.p1,f2=v2>=101-S.fr.p2;
   if(S.god<2){
     if(f1&&f2)startWrath(S);
