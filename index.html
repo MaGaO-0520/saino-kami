@@ -268,7 +268,9 @@ const other=k=>k==='p1'?'p2':'p1';
 /* 条件のサイコロは5の目で固定。四隅が条件1〜4、中央が条件5 */
 const PIP_CELLS=[0,2,6,8,4];
 const FOUND_SET=[16,25,34,43,52,61];
-const SAN0=80,CAP=50,CR0=5,FR0=5,GOAL_S=31,GOAL_G=31,GOAL_L=31,GOAL_R=56;
+/* CAP_C=緑（クリティカル値）の上限 / CAP_F=赤（ファンブル値）の上限。
+   条件5: 左ゲージ(緑)=GATE_L かつ 右ゲージ(緑)=GATE_R のときだけ、出目が 左GOAL_L・右GOAL_R に固定される */
+const SAN0=80,CAP_C=95,CAP_F=50,CR0=5,FR0=5,GOAL_S=31,GOAL_G=31,GOAL_L=31,GOAL_R=56,GATE_L=56,GATE_R=31;
 const CREDITS=[['構想・制作','MaGaO'],['イラスト','MaGaO'],['プログラム・制作補助','Claude'],['効果音','音人 (on-jin.com)',1],['フォント','Zen Old Mincho / Zen Kaku Gothic New',1]];
 const THANKS=['かかかきい','九尾狐雨','呼春','榊彩弥','桜飴','しじみ','ししゃも昆布','ろじっく'];
 const reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -438,8 +440,8 @@ function resolveRound(S,v1,v2){
   [v1,v2].forEach(v=>{if(FOUND_SET.indexOf(v)>=0&&S.found.indexOf(v)<0)S.found.push(v);});  /* 条件3 */
   if(String(v1).split('').reverse().join('')===String(v2))S.pips[3]=true;  /* 条件4 */
   if(v1===GOAL_L&&v2===GOAL_R)S.pips[4]=true;                                  /* 条件5 */
-  if(c1)S.crit.p1=Math.min(CAP,S.crit.p1+1);
-  if(c2)S.crit.p2=Math.min(CAP,S.crit.p2+1);
+  if(c1)S.crit.p1=Math.min(CAP_C,S.crit.p1+1);
+  if(c2)S.crit.p2=Math.min(CAP_C,S.crit.p2+1);
   const f1=v1>=101-S.fr.p1,f2=v2>=101-S.fr.p2;
   if(S.god<2){
     if(f1&&f2)startWrath(S);
@@ -456,10 +458,10 @@ function applyEvent(S,ev){
   if(ev.t==='cont'){return ev.g===S.gen&&S.over?'reset':undefined;}
   if(!S.started||S.over||S.cleared)return;
   if(ev.t==='tapS'){
-    S.tapS++;S.crit[r]=Math.min(CAP,S.crit[r]+1);
+    S.tapS++;S.crit[r]=Math.min(CAP_C,S.crit[r]+1);
     if(S.tapS>=GOAL_S)S.pips[0]=true;
   }else if(ev.t==='tapG'){
-    S.tapG++;S.fr[r]=Math.min(CAP,S.fr[r]+1);
+    S.tapG++;S.fr[r]=Math.min(CAP_F,S.fr[r]+1);
     if(S.tapG>=GOAL_G&&S.god<2)startWrath(S);
   }else if(ev.t==='roll'){
     if(S.sanDue.p1||S.sanDue.p2||S.pend[r])return;
@@ -467,7 +469,9 @@ function applyEvent(S,ev){
     S.rollN[r]++;S.sanVis.p1=false;S.sanVis.p2=false;
     const o=other(r);
     if(S.pend[o]){
-      const v1=r==='p1'?ev.v:S.pend.p1,v2=r==='p2'?ev.v:S.pend.p2;
+      let v1=r==='p1'?ev.v:S.pend.p1,v2=r==='p2'?ev.v:S.pend.p2;
+      /* 条件5: 振った瞬間の両ゲージが合っているときだけ、出目が固定される */
+      if(S.crit.p1===GATE_L&&S.crit.p2===GATE_R){v1=GOAL_L;v2=GOAL_R;}
       S.last.p1=v1;S.last.p2=v2;S.pend.p1=0;S.pend.p2=0;
       resolveRound(S,v1,v2);
     }else S.pend[r]=ev.v;
